@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "城院网课助手",
+  "version": "0.3.0",
+  "minimum_chrome_version": "116",
+  "description": "非官方学生工具，与城院（HZCU）官方无关。课堂视频倍速、字幕翻译和 AI 课堂笔记。",
+  "permissions": ["storage", "offscreen"],
+  "host_permissions": [
+    "https://classroom.hzcu.edu.cn/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://classroom.hzcu.edu.cn/*"
+      ],
+      "js": ["src/shared/common.js", "src/shared/notes-core.js", "src/content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "src/ui/popup/popup.html",
+    "default_title": "城院网课助手"
+  },
+  "options_page": "src/ui/options/options.html",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  }
+}

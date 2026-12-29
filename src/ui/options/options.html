@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>城院网课助手 · 设置</title>
+<link rel="stylesheet" href="options.css">
+<main>
+  <header>
+    <h1>城院网课助手 · 设置</h1>
+    <p class="sub">本地能力免费直接用；字幕翻译和笔记整理需要接你自己的大模型 API（OpenAI 兼容）。</p>
+    <p id="migrationNotice" class="notice" hidden></p>
+  </header>
+
+  <section>
+    <h2>大模型 API</h2>
+    <label>
+      接口地址（Base URL）
+      <input id="baseUrl" type="text" placeholder="https://api.deepseek.com" spellcheck="false">
+      <small>OpenAI 兼容格式。例如 DeepSeek 填 <code>https://api.deepseek.com</code>，OpenAI 填 <code>https://api.openai.com/v1</code>。</small>
+    </label>
+    <label>
+      API Key
+      <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off">
+      <small>只保存在本机扩展存储；使用字幕翻译或 AI 笔记时，相应文本会发送到上面配置的模型服务，关闭时仅在本机处理。</small>
+    </label>
+    <label>
+      模型名称
+      <input id="model" type="text" placeholder="deepseek-flash" spellcheck="false">
+      <small>DeepSeek 当前可用模型为 <code>deepseek-flash</code>、<code>deepseek-v4-pro</code>。AI 整理笔记会显式开启 high 思考模式；字幕翻译保持非思考的快速路径。</small>
+    </label>
+    <label>
+      翻译目标语言
+      <input id="targetLang" type="text" placeholder="简体中文" spellcheck="false">
+    </label>
+  </section>
+
+  <section>
+    <h2>功能开关与默认值</h2>
+    <label class="row">
+      <span>启用字幕翻译<small>检测到字幕后自动翻译并显示双语</small></span>
+      <input id="translateEnabled" type="checkbox">
+    </label>
+    <label class="row">
+      <span>字幕位置<small>翻译字幕显示在底部还是顶部</small></span>
+      <select id="subtitlePosition">
+        <option value="bottom">底部</option>
+        <option value="top">顶部</option>
+      </select>
+    </label>
+    <label>
+      默认倍速
+      <input id="speed" type="number" min="0.25" max="16" step="0.25" value="1.5">
+    </label>
+    <label class="row">
+      <span>笔记用 AI 整理<small>城院回放页会分块整理；长课可能多次请求，期间请勿刷新或离开页面</small></span>
+      <input id="stormUseAI" type="checkbox">
+    </label>
+  </section>
+
+  <footer>
+    <button id="save" type="button">保存</button>
+    <p id="status" role="status"></p>
+  </footer>
+</main>
+<script src="../../shared/common.js"></script>
+<script src="options.js"></script>

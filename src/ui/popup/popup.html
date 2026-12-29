@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>城院网课助手</title>
+<link rel="stylesheet" href="popup.css">
+<main>
+  <header><h1>城院网课助手</h1></header>
+
+  <label class="row">
+    <span>字幕翻译<small>检测到字幕后显示双语</small></span>
+    <input id="translate" type="checkbox">
+  </label>
+
+  <label class="row">
+    <span>倍速</span>
+    <select id="speed">
+      <option value="0.5">0.5×</option>
+      <option value="0.75">0.75×</option>
+      <option value="1">1×</option>
+      <option value="1.25">1.25×</option>
+      <option value="1.5">1.5×</option>
+      <option value="2">2×</option>
+      <option value="3">3×</option>
+    </select>
+  </label>
+
+  <button id="storm" class="primary" type="button">吸入笔记</button>
+  <button id="open-options" class="ghost" type="button">完整设置</button>
+  <p id="status" role="status"></p>
+</main>
+<script src="popup.js"></script>
